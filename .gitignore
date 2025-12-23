@@ -1,0 +1,32 @@
+# Unreal Engine 5 Standard GitIgnore
+
+# Binaries and Build Artifacts
+Binaries/
+Build/
+DerivedDataCache/
+Intermediate/
+Saved/
+
+# Project Files
+*.sln
+*.suo
+*.opensdf
+*.sdf
+*.VC.db
+*.VC.opendb
+
+# IDE Folders
+.vs/
+.idea/
+.vscode/
+
+# Assets (Excluded for Portfolio focus)
+Content/
+
+# Plugins
+Plugins/*/Binaries/
+Plugins/*/Intermediate/
+
+# System Files
+.DS_Store
+Thumbs.db

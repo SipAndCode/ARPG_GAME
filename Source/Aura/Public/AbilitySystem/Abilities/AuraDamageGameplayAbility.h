@@ -1,0 +1,53 @@
+// SipAndCode
+
+#pragma once
+
+#include "CoreMinimal.h"
+#include "AuraAbilitySystemTypes.h"
+#include "AbilitySystem/Abilities/AuraGameplayAbility.h"
+#include "AuraDamageGameplayAbility.generated.h"
+
+/**
+ * 
+ */
+UCLASS()
+class AURA_API UAuraDamageGameplayAbility : public UAuraGameplayAbility
+{
+	GENERATED_BODY()
+
+public:
+
+	UFUNCTION(BlueprintPure)
+	float GetDamageAtLevel() const;
+	
+	UPROPERTY(EditDefaultsOnly, Category="Damage")
+	FGameplayTag DamageType;
+
+	UPROPERTY(EditDefaultsOnly, Category="Damage")
+	FScalableFloat Damage;
+
+	//20% chance
+	UPROPERTY(EditDefaultsOnly, Category="Damage")
+	float DebuffChance = 20.f;
+
+	//5 per tick
+	UPROPERTY(EditDefaultsOnly, Category="Damage")
+	float DebuffDamage = 5.f;
+
+	//this means it does damage every one second
+	UPROPERTY(EditDefaultsOnly, Category="Damage")
+	float DebuffFrequency = 1.f;
+
+	UPROPERTY(EditDefaultsOnly, Category="Damage")
+	float DebuffDuration = 5.f;
+	
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly)
+	TSubclassOf<UGameplayEffect> DamageEffectClass;
+
+	UFUNCTION(BlueprintCallable)
+	void CauseDamage(AActor* TargetActor);
+
+	UFUNCTION(BlueprintCallable)
+	FDamageEffectParams MakeDamageEffectParamsFromClassDefaults(AActor* TargetActor = nullptr) const;
+	
+};
